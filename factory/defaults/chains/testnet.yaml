@@ -8,7 +8,7 @@ chains:
     driver: pearl
     chain_name: Pearl
     decimals: 8
-    fee_limit: "0.02"
+    fee_limit: "10"
     provider: blockbook
     url: https://blockbook.testnet2.pearlnetwork.net
     # Conservative application policy for this PoW chain, not deterministic finality.
