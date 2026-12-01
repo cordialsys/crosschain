@@ -19,7 +19,6 @@ chains:
     decimals: 8
     fee_limit: "10"
     provider: blockbook
-    url: https://blockbook.pearlresearch.ai
     # Conservative application policy for this PoW chain, not deterministic finality.
     confirmations_final: 6
     confirmed_utxo: true
@@ -1964,7 +1963,6 @@ chains:
     chain_name: VeChain
     # Thor identifies the network by its genesis block ID.
     chain_id: "0x00000000851caf3cfdb6e899cf5958bfb1ac3413d346d43539627e6be7ec1b4a"
-    url: "https://mainnet.vechain.org"
     decimals: 18
     confirmations_final: 12
     support:
