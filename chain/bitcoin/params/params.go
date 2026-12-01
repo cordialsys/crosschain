@@ -4,11 +4,14 @@ import (
 	"errors"
 
 	"github.com/btcsuite/btcd/chaincfg"
+	"github.com/btcsuite/btcd/wire"
 	xc "github.com/cordialsys/crosschain"
 )
 
 func GetParams(cfg *xc.ChainBaseConfig) (chaincfg.Params, error) {
 	switch xc.NativeAsset(cfg.Chain) {
+	case xc.PRL:
+		return PearlNetworks.GetParams(cfg.Network), nil
 	case xc.BTC, xc.BCH:
 		return BtcNetworks.GetParams(cfg.Network), nil
 	case xc.DOGE:
@@ -39,6 +42,12 @@ type NetworkTriple struct {
 }
 
 func init() {
+	for _, p := range []*chaincfg.Params{&PearlNetworks.Mainnet, &PearlNetworks.Testnet, &PearlNetworks.Regtest} {
+		if err := chaincfg.Register(p); err != nil {
+			panic(err)
+		}
+	}
+
 	_ = chaincfg.Register(&BtcNetworks.Mainnet)
 	_ = chaincfg.Register(&BtcNetworks.Testnet)
 	_ = chaincfg.Register(&BtcNetworks.Regtest)
@@ -314,4 +323,17 @@ var FluxNetworks *NetworkTriple = &NetworkTriple{
 		// BIP44 coin type (testnet uses coin type 1)
 		HDCoinType: 1,
 	},
+}
+
+// Pearl is Taproot-only. Populate only supported address/key encodings, rather
+// than inheriting Bitcoin legacy address identifiers.
+// Source: pearl-research-labs/pearl/node/chaincfg/params.go.
+var PearlNetworks = &NetworkTriple{
+	Mainnet: pearlParams("mainnet", 0x50524c4d, "prl", 0x80, 808276, [4]byte{0x04, 0xb2, 0x43, 0x0c}, [4]byte{0x04, 0xb2, 0x47, 0x46}),
+	Testnet: pearlParams("testnet", 0x50524c31, "tprl", 0xef, 1, [4]byte{0x04, 0x5f, 0x18, 0xbc}, [4]byte{0x04, 0x5f, 0x1c, 0xf6}),
+	Regtest: pearlParams("regtest", 0x50524c52, "rprl", 0xef, 1, [4]byte{0x04, 0x5f, 0x18, 0xbc}, [4]byte{0x04, 0x5f, 0x1c, 0xf6}),
+}
+
+func pearlParams(name string, net wire.BitcoinNet, hrp string, private byte, coin uint32, hdPrivate, hdPublic [4]byte) chaincfg.Params {
+	return chaincfg.Params{Name: name, Net: net, Bech32HRPSegwit: hrp, PrivateKeyID: private, HDCoinType: coin, HDPrivateKeyID: hdPrivate, HDPublicKeyID: hdPublic}
 }

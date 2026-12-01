@@ -62,6 +62,9 @@ func TestExampleTestSuite(t *testing.T) {
 
 func createChainFor(driver xc.Driver) *xc.ChainConfig {
 	fakeAsset := xc.NewChainConfig("", driver)
+	if driver == xc.DriverPearl {
+		fakeAsset.Chain = xc.PRL
+	}
 
 	if driver == xc.DriverBitcoin {
 		fakeAsset.Chain = "BTC"

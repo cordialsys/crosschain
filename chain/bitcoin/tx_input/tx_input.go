@@ -281,6 +281,7 @@ func NewOutputs[UTXO UtxoI](unspentOutputs []UTXO, addressScript []byte, address
 }
 
 func PerUtxoSizeEstimate(chain *xc.ChainConfig) uint64 {
+
 	if chain.Chain == xc.BCH || chain.Driver == xc.DriverBitcoinCash {
 		// bitcoin cash is less efficient
 		return 300

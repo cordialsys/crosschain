@@ -128,7 +128,7 @@ func NewClient(cfg *xc.ChainConfig, driver xc.Driver) (xclient.Client, error) {
 		return vechain.NewClient(cfg)
 	case xc.DriverTempo:
 		return tempo.NewClient(cfg)
-	case xc.DriverBitcoin, xc.DriverBitcoinLegacy:
+	case xc.DriverPearl, xc.DriverBitcoin, xc.DriverBitcoinLegacy:
 		return bitcoin.NewClient(cfg)
 	case xc.DriverBitcoinCash:
 		return bitcoin_cash.NewClient(cfg)
@@ -232,7 +232,7 @@ func NewTxBuilder(cfg *xc.ChainBaseConfig) (xcbuilder.FullTransferBuilder, error
 		return vechain.NewTxBuilder(cfg)
 	case xc.DriverTempo:
 		return tempo.NewTxBuilder(cfg)
-	case xc.DriverBitcoin, xc.DriverBitcoinLegacy:
+	case xc.DriverPearl, xc.DriverBitcoin, xc.DriverBitcoinLegacy:
 		return bitcoinbuilder.NewTxBuilder(cfg)
 	case xc.DriverBitcoinCash:
 		return bitcoin_cash.NewTxBuilder(cfg)
@@ -296,7 +296,7 @@ func NewAddressBuilder(cfg *xc.ChainBaseConfig, options ...xcaddress.AddressOpti
 		return solanaaddress.NewAddressBuilder(cfg)
 	case xc.DriverAptos:
 		return aptos.NewAddressBuilder(cfg)
-	case xc.DriverBitcoin, xc.DriverBitcoinLegacy:
+	case xc.DriverPearl, xc.DriverBitcoin, xc.DriverBitcoinLegacy:
 		return bitcoinaddress.NewAddressBuilder(cfg, options...)
 	case xc.DriverBitcoinCash:
 		return bitcoin_cash.NewAddressBuilder(cfg)
@@ -361,7 +361,7 @@ func CheckError(driver xc.Driver, err error) errors.Status {
 		return solana.CheckError(err)
 	case xc.DriverAptos:
 		return aptos.CheckError(err)
-	case xc.DriverBitcoin:
+	case xc.DriverPearl, xc.DriverBitcoin:
 		return bitcoin.CheckError(err)
 	case xc.DriverBitcoinLegacy:
 		return bitcoin_cash.CheckError(err)
@@ -430,7 +430,7 @@ func ValidateAddress(cfg *xc.ChainBaseConfig, addr xc.Address) error {
 		return solana.ValidateAddress(cfg, addr)
 	case xc.DriverAptos:
 		return aptos.ValidateAddress(cfg, addr)
-	case xc.DriverBitcoin:
+	case xc.DriverPearl, xc.DriverBitcoin:
 		return bitcoin.ValidateAddress(cfg, addr)
 	case xc.DriverBitcoinLegacy:
 		return bitcoin_cash.ValidateAddress(cfg, addr)

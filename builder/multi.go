@@ -70,7 +70,7 @@ func NewMultiTransferArgs(chain *xc.ChainBaseConfig, spenders []*Sender, receive
 		}
 	}
 	switch chain.Driver {
-	case xc.DriverBitcoin, xc.DriverBitcoinCash, xc.DriverBitcoinLegacy, xc.DriverCardano, xc.DriverSui:
+	case xc.DriverPearl, xc.DriverBitcoin, xc.DriverBitcoinCash, xc.DriverBitcoinLegacy, xc.DriverCardano, xc.DriverSui:
 		// check for address dups
 		for i, s1 := range spenders {
 			for j, s2 := range spenders {
