@@ -64,7 +64,7 @@ func TestChains(t *testing.T) {
 					cosmos.Validate(t, chain)
 				case DriverCardano, DriverFilecoin, DriverXlm, DriverXrp:
 					// pass
-				case DriverBitcoin, DriverBitcoinCash, DriverBitcoinLegacy, DriverZcash:
+				case DriverPearl, DriverBitcoin, DriverBitcoinCash, DriverBitcoinLegacy, DriverZcash:
 					// pass
 				case DriverInternetComputerProtocol:
 					// pass

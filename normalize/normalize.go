@@ -99,7 +99,7 @@ func Normalize(address string, nativeAsset xc.NativeAsset) string {
 			}
 			address = "0x" + address
 		}
-	case xc.DriverBitcoinCash, xc.DriverBitcoin:
+	case xc.DriverPearl, xc.DriverBitcoinCash, xc.DriverBitcoin:
 		// remove bitcoincash: prefix
 		if strings.Contains(address, ":") {
 			address = strings.Split(address, ":")[1]
@@ -224,7 +224,7 @@ func TransactionHash(hash string, nativeAsset xc.NativeAsset) string {
 		hash = prefix + hash
 		hash = strings.ToLower(hash)
 
-	case xc.DriverBitcoinCash, xc.DriverBitcoin:
+	case xc.DriverPearl, xc.DriverBitcoinCash, xc.DriverBitcoin:
 		hash = strings.TrimPrefix(hash, "0x")
 		hash = strings.ToLower(hash)
 

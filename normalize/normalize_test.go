@@ -30,6 +30,7 @@ func (s *NormalizeTestSuite) TestNormalizeTransactionHash() {
 		out   string
 	}
 	vectors := []testcase{
+		{chain: xc.PRL, inp: "0xAAABBBCCC", out: "aaabbbccc"},
 		{
 			chain: xc.BTC,
 			inp:   "a0766c5c99739bcd6e41d3e42500400e6a1688c1c5cd0fff775f5e4c4137b071",
@@ -163,6 +164,7 @@ func TestNormalizeAddress(t *testing.T) {
 			inp:   "bitcoincash:qrwlh2l2ghsqefzre5xc5caw2nq52sr64v6kt98ymv",
 			out:   "qrwlh2l2ghsqefzre5xc5caw2nq52sr64v6kt98ymv",
 		},
+		{chain: xc.PRL, inp: "tprl1pw8ej8zs3zs28akt9lj2r48xrhyvn64rpkpn6nkannvzf9648aq8qk3kyyf", out: "tprl1pw8ej8zs3zs28akt9lj2r48xrhyvn64rpkpn6nkannvzf9648aq8qk3kyyf"},
 		{
 			// bech32, no variation
 			chain: xc.BTC,

@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
 	"fmt"
@@ -524,6 +525,26 @@ func (client *BlockbookClient) EstimateTxSize(ctx context.Context, args xcbuilde
 		return 0, err
 	}
 
+	if client.Asset.GetChain().Driver == xc.DriverPearl {
+		// Estimate from the built transaction, including every recipient and change
+		// output, while discounting the dummy key-path witnesses.
+		var msg wire.MsgTx
+		if err := msg.Deserialize(bytes.NewReader(serial)); err != nil {
+			return 0, err
+		}
+		// BIP-141 counts each non-witness byte as 4 weight units and each
+		// witness byte as 1. SerializeSize already includes the non-witness
+		// bytes once, so adding 3 times the stripped size gives:
+		// weight = 4 * non-witness bytes + witness bytes.
+		// This also discounts the SegWit marker and flag, which are absent
+		// from the stripped serialization.
+		weight := 3*msg.SerializeSizeStripped() + msg.SerializeSize()
+
+		// Fee rates are per virtual byte (4 weight units), rounded up.
+		// Adding 3 before integer division implements ceil(weight / 4),
+		// so a partial virtual byte is included in the fee estimate.
+		return (weight + 3) / 4, nil
+	}
 	return len(serial), nil
 }
 

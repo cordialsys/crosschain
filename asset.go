@@ -96,6 +96,7 @@ const (
 	NOBLE    = NativeAsset("NOBLE")    // Noble Chain
 	OAS      = NativeAsset("OAS")      // Oasys (not Oasis!)
 	OptETH   = NativeAsset("OptETH")   // Optimism
+	PRL      = NativeAsset("PRL")      // Pearl
 	RhETH    = NativeAsset("RhETH")    // Robinhood Chain
 	EmROSE   = NativeAsset("EmROSE")   // Rose (Oasis EVM-compat "Emerald" parachain)
 	SOL      = NativeAsset("SOL")      // Solana
@@ -182,6 +183,7 @@ var NativeAssetList []NativeAsset = []NativeAsset{
 	XMR,
 	OAS,
 	OptETH,
+	PRL,
 	RhETH,
 	EmROSE,
 	SOL,
@@ -213,6 +215,7 @@ type Driver string
 // List of supported Driver
 const (
 	DriverAptos                    = Driver("aptos")
+	DriverPearl                    = Driver("pearl")
 	DriverBitcoin                  = Driver("bitcoin")
 	DriverBitcoinCash              = Driver("bitcoin-cash")
 	DriverBitcoinLegacy            = Driver("bitcoin-legacy")
@@ -263,6 +266,7 @@ var SupportedDrivers = []Driver{
 	DriverInternetComputerProtocol,
 	DriverKaspa,
 	DriverNear,
+	DriverPearl,
 	DriverSubstrate,
 	DriverSolana,
 	DriverSui,
@@ -340,6 +344,8 @@ func (native NativeAsset) IsValid() bool {
 
 func (native NativeAsset) Driver() Driver {
 	switch native {
+	case PRL:
+		return DriverPearl
 	case BTC:
 		return DriverBitcoin
 	case BCH:
@@ -420,6 +426,9 @@ func (driver Driver) SignatureAlgorithms() []SignatureType {
 		return []SignatureType{Clsag}
 	case DriverDusk:
 		return []SignatureType{Bls12_381G2Blake2}
+	case DriverPearl:
+		// This integration supports BIP-340 key-path spends only.
+		return []SignatureType{Schnorr}
 	case DriverKaspa:
 		return []SignatureType{Schnorr}
 	}
@@ -434,7 +443,7 @@ var Uncompressed PublicKeyFormat = "uncompressed"
 
 func (driver Driver) PublicKeyFormat() PublicKeyFormat {
 	switch driver {
-	case DriverBitcoin, DriverCardano, DriverBitcoinCash, DriverBitcoinLegacy, DriverEOS, DriverZcash:
+	case DriverPearl, DriverBitcoin, DriverCardano, DriverBitcoinCash, DriverBitcoinLegacy, DriverEOS, DriverZcash:
 		return Compressed
 	case DriverCosmos, DriverCosmosEvmos, DriverXrp, DriverXlm:
 		return Compressed

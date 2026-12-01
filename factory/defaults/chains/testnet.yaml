@@ -3,6 +3,20 @@
 network: "testnet"
 http_timeout: 60s
 chains:
+  PRL:
+    chain: PRL
+    driver: pearl
+    chain_name: Pearl
+    decimals: 8
+    fee_limit: "0.02"
+    provider: blockbook
+    url: https://blockbook.testnet2.pearlnetwork.net
+    # Conservative application policy for this PoW chain, not deterministic finality.
+    confirmations_final: 2
+    confirmed_utxo: true
+    support:
+      fee:
+        accurate: true
   ZEC:
     chain: ZEC
     driver: zcash

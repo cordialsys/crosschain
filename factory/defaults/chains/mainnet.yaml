@@ -12,6 +12,23 @@
 network: "mainnet"
 http_timeout: 120s
 chains:
+  PRL:
+    chain: PRL
+    driver: pearl
+    chain_name: Pearl
+    decimals: 8
+    fee_limit: "0.02"
+    provider: blockbook
+    url: https://blockbook.pearlresearch.ai
+    # Conservative application policy for this PoW chain, not deterministic finality.
+    confirmations_final: 6
+    confirmed_utxo: true
+    support:
+      fee:
+        accurate: true
+    external:
+      coin_gecko:
+        asset_id: pearl-2
   EOS:
     chain: EOS
     support:

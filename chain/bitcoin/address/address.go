@@ -109,6 +109,9 @@ func NewAddressBuilder(asset *xc.ChainBaseConfig, options ...xcaddress.AddressOp
 			return AddressBuilder{}, fmt.Errorf("unsupported address type: %s", format)
 		}
 	}
+	if asset.Driver == xc.DriverPearl && builder.format != AddressTypeTaproot {
+		return AddressBuilder{}, fmt.Errorf("Pearl only supports taproot addresses")
+	}
 	return &builder, nil
 }
 
