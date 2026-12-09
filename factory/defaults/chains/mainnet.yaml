@@ -1727,8 +1727,6 @@ chains:
         asset_id: "22359"
       coin_gecko:
         asset_id: xpla
-      indexing_co:
-        chain_id: xpla
   XRP:
     chain: XRP
     support:
